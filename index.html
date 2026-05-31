@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MathTree AI - Pro</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script type="module" crossorigin src="/tarea7/assets/index-Bjl1beCH.js"></script>
+  <link rel="stylesheet" crossorigin href="/tarea7/assets/index-1We-rfqF.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="header-content">
+                <i class='bx bx-brain'></i>
+                <h1>MathTree AI</h1>
+            </div>
+            <button id="btnTheme" class="icon-btn" title="Cambiar Tema"><i class='bx bx-sun'></i></button>
+        </header>
+        
+        <main>
+            <div class="canvas-container">
+                <div id="scanOverlay" class="scan-overlay hidden">
+                    <div class="scan-line"></div>
+                    <p class="scan-text" id="scanStatus">Cargando...</p>
+                </div>
+                <canvas id="treeCanvas"></canvas>
+            </div>
+        </main>
+
+        <footer>
+            <div class="controls">
+                <div class="input-group">
+                    <i class='bx bx-scan'></i>
+                    <input type="text" id="formulaInput" placeholder="Ingresa o escanea fórmula..." />
+                </div>
+                <div class="action-buttons">
+                    <button id="btnCamera" class="btn-action">
+                        <i class='bx bx-camera'></i> Foto
+                    </button>
+                    <button id="btnGallery" class="btn-action">
+                        <i class='bx bx-folder-open'></i> Archivo
+                    </button>
+                    <button id="btnSolve" class="btn-solve" disabled>
+                        <i class='bx bx-git-branch'></i> Árbol
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

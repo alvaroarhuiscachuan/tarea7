@@ -1,0 +1,52 @@
+:root {
+    --bg-color: #0f172a; --surface: #1e1e1e; --primary: #4f46e5;
+    --success: #10b981; --text-main: #f3f4f6; --border: #333333;
+    --canvas-bg: #121212;
+}
+
+body.light-mode {
+    --bg-color: #f8fafc; --surface: #ffffff; --primary: #4338ca;
+    --success: #059669; --text-main: #1e293b; --border: #e2e8f0;
+    --canvas-bg: #f1f5f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-main); height: 100vh; width: 100vw; overflow: hidden; transition: 0.3s; }
+#app { display: flex; flex-direction: column; height: 100%; width: 100%; }
+
+header { background: var(--surface); padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.header-content { display: flex; align-items: center; gap: 10px; color: var(--primary); }
+.header-content h1 { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
+.icon-btn { background: transparent; border: none; color: var(--text-main); font-size: 1.5rem; cursor: pointer; padding: 8px; border-radius: 50%; }
+
+main { flex: 1; padding: 16px; display: flex; flex-direction: column; position: relative; }
+.canvas-container { flex: 1; width: 100%; background: var(--canvas-bg); border-radius: 16px; border: 2px dashed var(--border); position: relative; overflow: hidden; }
+canvas { width: 100%; height: 100%; display: block; }
+
+/* Animación segura */
+.scan-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 50; display: flex; justify-content: center; align-items: center; }
+.scan-overlay.hidden { display: none; }
+.scan-text { color: white; font-weight: bold; font-size: 1.2rem; text-shadow: 0 0 10px var(--primary); animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+footer { background: var(--surface); padding: 20px; border-top: 1px solid var(--border); }
+.controls { display: flex; flex-direction: column; gap: 12px; max-width: 600px; margin: 0 auto; }
+.input-group { position: relative; display: flex; align-items: center; }
+.input-group i { position: absolute; left: 16px; font-size: 1.2rem; color: var(--primary); }
+input { width: 100%; padding: 14px 14px 14px 45px; font-size: 1.1rem; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-color); color: var(--text-main); font-weight: bold; outline: none; }
+
+/* 3 Botones a prueba de bloqueos */
+.action-buttons { display: flex; gap: 8px; width: 100%; }
+button { padding: 14px 8px; font-size: 0.95rem; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; }
+button i { font-size: 1.2rem; }
+.btn-action { background: var(--primary); flex: 1; }
+.btn-solve { background: var(--success); flex: 1.5; }
+button:disabled { background: var(--border); color: #888; cursor: not-allowed; }
+
+.modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100; display: flex; justify-content: center; align-items: center; }
+.modal.hidden { display: none; }
+.modal-content { background: var(--surface); width: 90%; max-width: 350px; padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--border); }
+.modal-icon i { font-size: 4rem; color: var(--success); margin-bottom: 10px; }
+.modal-data { background: var(--bg-color); padding: 15px; border-radius: 12px; margin: 20px 0; }
+#modalFormula { color: var(--text-main); font-family: monospace; margin-bottom: 5px; font-size: 1.2rem; }
+#modalResult { color: var(--success); font-size: 2.2rem; }
